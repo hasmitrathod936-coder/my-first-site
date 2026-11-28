@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meri Pehli Free Website & API Demo</title>
+  <style>
+    body { font-family: sans-serif; padding: 30px; max-width: 500px; margin: auto; }
+    button { padding: 10px 16px; font-size: 16px; cursor: pointer; }
+    #output { margin-top: 20px; padding: 15px; background: #f4f4f4; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Meri Pehli Live Website</h2>
+  <p>Neeche button dabakar live API se data mangwayein:</p>
+  <button onclick="getUserData()">API Call Karein</button>
+  <div id="output">Yahan data dikhega...</div>
+
+  <script>
+    async function getUserData() {
+      const box = document.getElementById("output");
+      box.innerText = "Data aa raha hai...";
+      const res = await fetch("https://jsonplaceholder.typicode.com/users/1");
+      const data = await res.json();
+      box.innerHTML = `<strong>Naam:</strong> ${data.name}<br><strong>Email:</strong> ${data.email}<br><strong>City:</strong> ${data.address.city}`;
+    }
+  </script>
+</body>
+</html>
