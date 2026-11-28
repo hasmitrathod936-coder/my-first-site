@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meri Pehli Free Website & API Demo</title>
+  <title>Meri Website + Meri Apni API</title>
   <style>
     body { font-family: sans-serif; padding: 30px; max-width: 500px; margin: auto; }
     button { padding: 10px 16px; font-size: 16px; cursor: pointer; }
@@ -11,18 +11,23 @@
   </style>
 </head>
 <body>
-  <h2>Meri Pehli Live Website</h2>
-  <p>Neeche button dabakar live API se data mangwayein:</p>
-  <button onclick="getUserData()">API Call Karein</button>
+  <h2>Meri Website + Meri Apni API</h2>
+  <p>Apne Cloudflare Worker API se product data mangwayein:</p>
+  <button onclick="getMyApiData()">Meri API Call Karein</button>
   <div id="output">Yahan data dikhega...</div>
 
   <script>
-    async function getUserData() {
+    async function getMyApiData() {
       const box = document.getElementById("output");
-      box.innerText = "Data aa raha hai...";
-      const res = await fetch("https://jsonplaceholder.typicode.com/users/1");
+      box.innerText = "Apni API se data aa raha hai...";
+      const res = await fetch("https://lingering-bar-6378.hasmitrathod936.workers.dev/");
       const data = await res.json();
-      box.innerHTML = `<strong>Naam:</strong> ${data.name}<br><strong>Email:</strong> ${data.email}<br><strong>City:</strong> ${data.address.city}`;
+      box.innerHTML = `
+        <strong>Message:</strong> ${data.message}<br>
+        <strong>Product:</strong> ${data.product.name}<br>
+        <strong>Price:</strong> ${data.product.price}<br>
+        <strong>In Stock:</strong> ${data.product.inStock ? "Haan" : "Nahi"}
+      `;
     }
   </script>
 </body>
